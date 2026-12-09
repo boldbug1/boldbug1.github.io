@@ -73,6 +73,20 @@ h2 {
   border-top: 1px solid var(--rule);
 }
 
+.header-row {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.post-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0 0 2rem;
+}
+.post-topbar .back { margin: 0; }
+
 .handle {
   margin: 0.25rem 0 2rem;
   font-family: "Roboto Mono", ui-monospace, monospace;
@@ -171,12 +185,24 @@ footer {
 #theme-toggle {
   background: none;
   border: none;
-  padding: 0;
-  font: inherit;
-  color: var(--link);
-  text-decoration: underline;
+  padding: 0.25rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted);
+  border-radius: 6px;
   cursor: pointer;
-  margin-left: auto;
+}
+#theme-toggle:hover { color: var(--ink); }
+#theme-toggle .icon-moon { display: none; }
+#theme-toggle .icon-sun { display: block; }
+
+:root[data-theme="dark"] #theme-toggle .icon-sun { display: none; }
+:root[data-theme="dark"] #theme-toggle .icon-moon { display: block; }
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) #theme-toggle .icon-sun { display: none; }
+  :root:not([data-theme="light"]) #theme-toggle .icon-moon { display: block; }
 }
 
 @media (max-width: 520px) {
@@ -185,4 +211,59 @@ footer {
   article h1 { font-size: 1.7rem; }
   .thumb { width: 5.5rem; height: 5.5rem; }
   .card { gap: 0.9rem; }
+}
+
+.more-link {
+  margin: 0.75rem 0 0;
+  font-size: 0.95rem;
+}
+
+/* vertical project timeline */
+.timeline {
+  list-style: none;
+  margin: 2rem 0 0;
+  padding: 0 0 0 1.5rem;
+  position: relative;
+}
+
+.timeline::before {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 0.45rem;
+  bottom: 0.45rem;
+  width: 1px;
+  background: var(--rule);
+}
+
+.timeline-item {
+  position: relative;
+  padding-bottom: 1.75rem;
+}
+
+.timeline-item:last-child {
+  padding-bottom: 0;
+}
+
+.timeline-item::before {
+  content: "";
+  position: absolute;
+  left: -1.5rem;
+  top: 0.4rem;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 2px solid var(--link);
+}
+
+.timeline-item:first-child::before {
+  background: var(--link);
+}
+
+.timeline-date {
+  margin: 0 0 0.15rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-family: "Roboto Mono", ui-monospace, monospace;
 }

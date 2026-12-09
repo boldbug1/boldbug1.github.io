@@ -1,12 +1,19 @@
+- name: NanoStories
+  date: Dec 2026
+  url: https://huggingface.co/boldbug1/nanostories
+  description: A ~16M-parameter GPT trained from scratch on TinyStories with RoPE, KV-caching, and SFT.
+
+- name: PeekTube
+  date: Nov 2026
+  url: https://github.com/boldbug1/PeekTube
+  description: Ctrl+F for YouTube videos. Search timestamps using natural-language text or a reference image.
+
+- name: Teller
+  date: Nov 2026
+  url: https://github.com/boldbug1/teller
+  description: Open-source multi-voice story engine. Paste a story, and every character gets their own voice.
+
 - name: Blogit
+  date: Aug 2026
   url: https://github.com/boldbug1/blogit
-  description: A platform for writers to post and manage their blogs.
-  image: /assets/images/blogit-logo.webp
-
-- name: tiny-redis
-  url: https://github.com/boldbug1/tiny-redis
-  description: A Redis implementation from scratch in Go.
-
-- name: revprox
-  url: https://github.com/boldbug1/revprox
-  description: A reverse proxy in Go.
+  description: A distraction-free publishing platform for writers and thinkers.
