@@ -8,7 +8,7 @@
   <meta name="google-site-verification" content="TnOb5WjgMZT4RUpMMzjKB0kYd0zX1WhxRMoN2bjtHZo" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Mono&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Lora:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
   <script>
     try {
       var saved = localStorage.getItem("theme");
@@ -33,7 +33,31 @@
     <a class="icon" href="https://x.com/boldbug_dev" aria-label="X">
       <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
     </a>
+    <button id="cmdk-open" type="button" class="cmdk-hint" aria-label="Open command palette">Ctrl K</button>
   </footer>
+  <dialog id="cmdk-dialog" class="cmdk-dialog" closedby="any" aria-label="Quick search and commands">
+    <div class="cmdk-box">
+      <div class="cmdk-head">
+        <input id="cmdk-input" type="search" placeholder="Search posts, projects, or actions..." autocomplete="off" autofocus>
+        <button id="cmdk-close" type="button" class="cmdk-esc" aria-label="Close">Esc</button>
+      </div>
+      <ul id="cmdk-results" class="cmdk-results"></ul>
+    </div>
+  </dialog>
+  <script id="site-search-data" type="application/json">
+    {
+      "projects": [
+        {% for project in site.data.projects %}
+          {"title": "{{ project.name | replace: '"', '\"' }}", "url": "{{ project.url }}", "kind": "Project"}{% unless forloop.last %},{% endunless %}
+        {% endfor %}
+      ],
+      "posts": [
+        {% for post in site.posts %}
+          {"title": "{{ post.title | replace: '"', '\"' }}", "url": "{{ post.url }}", "kind": "{{ post.date | date: '%b %Y' }}"}{% unless forloop.last %},{% endunless %}
+        {% endfor %}
+      ]
+    }
+  </script>
   <script>
     function getTheme() {
       return document.documentElement.dataset.theme ||
@@ -57,5 +81,6 @@
       });
     }
   </script>
+  <script type="module" src="/assets/js/site.js"></script>
 </body>
 </html>
