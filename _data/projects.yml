@@ -1,19 +1,19 @@
 - name: NanoStories
   date: Dec 2026
   url: https://huggingface.co/boldbug1/nanostories
-  description: A ~16M-parameter GPT trained from scratch on TinyStories with RoPE, KV-caching, and SFT.
+  description: A ~16M-parameter GPT trained from scratch on TinyStories dataset.
 
 - name: PeekTube
   date: Nov 2026
   url: https://github.com/boldbug1/PeekTube
-  description: Ctrl+F for YouTube videos. Search timestamps using natural-language text or a reference image.
+  description: Ctrl+F for YouTube videos.
 
 - name: Teller
   date: Nov 2026
   url: https://github.com/boldbug1/teller
-  description: Open-source multi-voice story engine. Paste a story, and every character gets their own voice.
+  description: Paste a story, and every character gets their own voice.
 
 - name: Blogit
   date: Aug 2026
   url: https://github.com/boldbug1/blogit
-  description: A distraction-free publishing platform for writers and thinkers.
+  description: A blogging platform.
